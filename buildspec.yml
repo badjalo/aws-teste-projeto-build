@@ -1,0 +1,30 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.9
+    commands:
+      - echo Installing dependencies...
+      - pip install -r requirements.txt
+
+  pre_build:
+    commands:
+      - echo start pre_build and it
+
+  build:
+    commands:
+      - echo Running unit tests with pytest...
+      - pytest --junitxml=reports/test-results.xml --tb=short
+  post_build:
+    commands:
+      - echo Build completed successfully.
+
+artifacts:
+  files:
+    - "**/*"
+  base-directory: .
+reports:
+  files:
+    - reports/test-results.xml
+  discard-paths: yes
